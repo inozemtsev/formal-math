@@ -3,6 +3,8 @@ set -euo pipefail
 
 # Local check using the kernels bundled with the pinned Lean toolchain.
 # Adapted from PalomarRegistry/PalomarTemplate's verification script.
+# Optional argument: the Comparator configuration (default comparator.json),
+# e.g. comparator-p-sub-one.json for the p - 1 entry.
 cd "$(dirname "$0")/.."
 for required in lake lean bwrap python3; do
   command -v "$required" >/dev/null || { echo "$required is required" >&2; exit 1; }
@@ -13,7 +15,7 @@ for binary in lake leanexport leanchecker nanoda_bin con-ron; do
 done
 config=$(mktemp "${TMPDIR:-/tmp}/green64-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - comparator.json "$config" "$prefix" <<'PY'
+python3 - "${1:-comparator.json}" "$config" "$prefix" <<'PY'
 import json
 from pathlib import Path
 import sys

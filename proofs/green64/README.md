@@ -124,3 +124,14 @@ local verification, alongside the earlier source, statement and kernel checks.
 for the first version. The proof and dependencies remain unchanged; the revised
 Challenge and Comparator selection are checked by a fresh full workflow.
 [PALOMAR.md](PALOMAR.md) records the submission paths and pinned workflow.
+
+## The p − 1 variant
+
+[Green64PSubOne](Green64PSubOne/PSubOne.lean) proves
+`Green64.green_64.variants.p_sub_one`: for infinitely many primes `p`, `Ω(p − 1)`
+is odd. The witnesses are primes `p = 4u + 1` with `Ω(u)` odd, since
+`Ω(4u) = Ω(u) + 2`. They come from the argument above, with `u + 2` replaced by
+`4u + 1`; the `Green64` library is imported unchanged. Its statement, sources,
+authorship and scope are recorded in
+[Green64PSubOne/formalization.yaml](Green64PSubOne/formalization.yaml), and its
+submission paths and checks in [PALOMAR.md](PALOMAR.md#the-p--1-entry).

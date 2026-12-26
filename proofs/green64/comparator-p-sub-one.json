@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengePSubOne",
+  "solution_module": "SolutionPSubOne",
+  "theorem_names": ["Green64.green_64.variants.p_sub_one"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

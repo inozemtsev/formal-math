@@ -16,8 +16,15 @@ name = "Challenge"
 [[lean_lib]]
 name = "Solution"
 
-# The p - 1 variant via primes 4u + 1 (not a default target).
+# The p - 1 variant via primes 4u + 1, with its own Challenge and Solution
+# modules for comparator-p-sub-one.json (none is a default target).
 [[lean_lib]]
 name = "Green64PSubOne"
 roots = ["Green64PSubOne.Reduction", "Green64PSubOne.PSubOne"]
 globs = ["Green64PSubOne.Reduction", "Green64PSubOne.PSubOne", "Green64PSubOne.Port.+"]
+
+[[lean_lib]]
+name = "ChallengePSubOne"
+
+[[lean_lib]]
+name = "SolutionPSubOne"

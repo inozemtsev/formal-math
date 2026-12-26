@@ -1,0 +1,216 @@
+version: v0.4
+
+project:
+  name: "Primes p for which Ω(p − 1) is odd (Green's Problem 64, p − 1 variant)"
+  description: >-
+    For infinitely many primes p, Ω(p − 1) is odd, where Ω counts prime
+    factors with multiplicity. This is the p − 1 version of Green's Problem
+    64, stated as Green64.green_64.variants.p_sub_one in the formal-conjectures
+    collection. The witnesses are primes p = 4u + 1: since Ω(4u) = Ω(u) + 2,
+    it suffices to find infinitely many primes 4u + 1 with Ω(u) odd. These
+    come from the argument of the Lean proof of the p − 2 case in the same
+    project, with the shifted values u + 2 replaced by 4u + 1. Nonnegative
+    weights are placed on integers u in [x, 2x] with Ω(u) odd; a shifted
+    correlation estimate and a sieve give a lower bound for the combined
+    weight of primes 4u + 1 and of products of two large primes; a separate
+    upper bound for those products leaves positive weight on primes for
+    every sufficiently large x. J. Guo's manuscript on shifted primes with a
+    prescribed parity claims a stronger statement for every nonzero shift,
+    which includes this case; this formalization does not follow its
+    general-shift argument.
+
+    Lean adaptation of the existing p − 2 development by Claude Opus 5.5
+    (Anthropic) in Claude Code, directed by the author.
+  authors: [Lorenzo Schiavone]
+  responsible_maintainers: [Lorenzo Schiavone]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N36, 11N05]
+
+sources:
+  - title: "100 Open Problems, Problem 64"
+    authors: [Ben Green]
+    type: paper
+    id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.64
+    location: "December 2025 revision, page 31, Problem 64"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Green asks whether p − 2 has an odd number of prime factors for
+      infinitely many primes p and remarks that the version with p − 1 is
+      probably more natural. This development proves the p − 1 version, with
+      prime factors counted with multiplicity. The source is not cited as
+      containing this proof.
+  - title: "Odd prime-factor parity in shifted primes: a proof of Green's Problem 64"
+    authors: [Igor Inozemtsev]
+    type: paper
+    id: https://github.com/inozemtsev/formal-math/blob/43f0988e15c2e1b9fb28b931e6fbb0cf9f7a70cc/proofs/green64/paper/green64.pdf
+    location: "12 November 2026; the argument for p − 2 and its Lean development"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The proof is this argument with the sieved values u + 2 replaced by
+      4u + 1 throughout. The weight on u with Ω(u) odd is unchanged. The
+      changes are in the local conditions (for odd d, d ∣ 4u + 1 selects
+      the class u ≡ −4⁻¹ mod d in place of u ≡ −2, and the extra modulus of
+      the parity mask in the block sieve is 2|8k| in place of 2|k|), in the
+      Type II sums (products mn = 4u + 1 up to 9e^L in place of 4e^L, and
+      for odd D the box congruence mn ≡ 1 mod D in place of mn ≡ 2), and
+      in the final step, which reads off Ω(u) odd from positivity of the
+      weight. The article credits the proof development and formalization
+      of the p − 2 case to gpt-6 astra.
+  - title: "Shifted primes with a prescribed parity of the number of prime factors"
+    authors: [Jizhou Guo]
+    type: paper
+    id: https://archive.softwareheritage.org/browse/revision/2c12acf81477ddd128603bbc471e3eb669c46f85/?path=shifted-prime-parity/paper.pdf
+    location: "Manuscript dated 9 October 2026 (31 pages), Software Heritage revision 2c12acf81477ddd128603bbc471e3eb669c46f85 of github.com/aster2024/openai-math-followups"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The archived README states, for every X ≥ X*, every integer h with
+      0 < |h| ≤ (log X)^5 and each sign s, at least cX/(log X)^300 primes
+      p ≤ X with p + h squarefree and λ(p + h) = s, and hence both parities
+      of Ω(p + h) for infinitely many primes p for every nonzero h. The case
+      h = −1 with odd parity contains the theorem proved here; the
+      squarefreeness of p − 1 and the quantitative bound are not formalized.
+      For a general shift the manuscript adds a coprimality condition in
+      the Type II sum, expanded into Dirichlet characters of the rough
+      variable, and the local factors at the primes dividing 2h. This
+      formalization does not follow that route. It adapts the Lean
+      development for p − 2, which used the manuscript's fixed-shift
+      specialization to guide its weight, side conditions, cell proxies and
+      parameter order, from the values u + 2 to the values 4u + 1. The
+      original GitHub repository returns 404; the p − 2 development cites
+      revision 563cece082b628dfe3ba0290c9e4e30b92ffeca6 of the TeX source.
+      The manuscript is not known to have been refereed, and it states that
+      its proofs were produced with AI systems under the author's direction.
+  - title: "Prime Predecessors with an Even Number of Prime Factors"
+    authors: [OpenAI]
+    type: paper
+    id: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Prime-Predecessors-with-an-Even-Number-of-Prime-Factors-September-17-2026/build/main.tex
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1.1 gives infinitely many primes p with Ω(p − 1) even, the
+      opposite parity to the result here. Source of the parity-selecting
+      weight, prime-slot correlation method and weighted prime-extraction
+      architecture of the p − 2 development, inherited here.
+  - title: "Weighted dilation graphs, smooth shifted primes and totient fibers"
+    authors: [OpenAI]
+    type: paper
+    id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Source of supporting dilation-graph, correlation, sieve and
+      cell-approximation arguments of the p − 2 development, inherited here.
+      Required inputs are proved in the included Lean development rather
+      than introduced as axioms.
+
+related_formalizations:
+  - id: https://github.com/inozemtsev/formal-math/tree/43f0988e15c2e1b9fb28b931e6fbb0cf9f7a70cc/proofs/green64
+    relationship: builds-on
+    note: >-
+      The Lean proof of Green64.green_64 (Palomar PALOMAR-2026-11-13-000010).
+      This development imports that library unchanged. Every declaration
+      whose statement or proof depends on the shift has a copy with suffix
+      Four or _four under Green64PSubOne/Port, which imports the upstream
+      module it replaces; Green64PSubOne/Reduction.lean adds the step from
+      4u + 1 to p − 1.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/GreensOpenProblems/64.lean
+    relationship: other
+    note: >-
+      The Challenge statement is Green64.green_64.variants.p_sub_one from
+      this file, tagged `research open` at this commit. That repository is
+      not a dependency of this project.
+  - id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+    relationship: builds-on
+    note: "Adapted supporting analysis and number theory, inherited from the p − 2 development; see THIRD_PARTY.md."
+  - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0
+    relationship: builds-on
+    note: "Analytic prime-number-theorem sources, inherited from the p − 2 development; see THIRD_PARTY.md."
+  - id: https://github.com/abenenson/rellich-kondrachov/tree/70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23
+    relationship: builds-on
+    note: "Compactness and Sobolev lemmas, inherited from the p − 2 development; see THIRD_PARTY.md."
+  - id: https://github.com/lixiang90/chen_theorem/tree/11dcca8fc3ab340358503278c46d72aef072a6e7
+    relationship: adapts
+    note: >-
+      Character-sum, zero-free-region and sieve formalizations, inherited
+      from the p − 2 development: 476 declarations in the Chen namespaces,
+      from 18 modules of that development, are in the dependency closure of
+      the compared theorem.
+      Redistribution permission for sources outside its explicitly licensed
+      subtrees remains unresolved; see THIRD_PARTY.md.
+
+status:
+  scope: >-
+    The principal claim is the infinitude statement for p − 1. Supporting
+    results are Green64Analytic.Parity.four_mul_add_one_witnesses_unbounded
+    (for every M there is u > M with 4u + 1 prime and Ω(u) odd) and
+    Green64PSubOne.p_sub_one_of_four_mul_add_one. Thresholds in the analytic
+    argument are eventual; no explicit numerical threshold is asserted.
+    Squarefreeness of p − 1 and quantitative lower bounds are not proved.
+    The Challenge's single deliberate proof hole is excluded from the counts
+    below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  known_gaps: >-
+    Checked locally on Lean 4.35.0-rc2 (macOS): lake build of the
+    Green64PSubOne library, the p − 1 statement tests and axiom audit in
+    scripts/, a leanchecker replay of every Green64PSubOne module, and lake
+    comparator with comparator-p-sub-one.json, which the Lean kernel,
+    con-ron (--verified, 142,699 declarations) and NanoDa accepted; it ran
+    without its bubblewrap sandbox, which is unavailable on macOS. The full Palomar workflow has not yet been run
+    for this configuration. The third-party permission question in
+    THIRD_PARTY.md applies to this proof as well. Novelty has not been
+    established by a literature search and is not claimed.
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5]
+      framework: Claude Code
+      tool_setup: >-
+        Planned and carried out the change of shift from u + 2 to 4u + 1
+        across the imported development, wrote the reduction and the
+        Challenge and Solution modules, and ran the local builds, axiom
+        audits, kernel replay and Comparator check, under the direction of
+        the author.
+    - method: agent
+      models: [gpt-6 astra]
+      framework: Codex
+      tool_setup: >-
+        Proof development and Lean formalization of the imported p − 2
+        development, used here unchanged; see proofs/green64/formalization.yaml.
+  notes: >-
+    The underlying p − 2 development was produced by gpt-6 astra with Codex;
+    see proofs/green64/formalization.yaml. AI systems are credited here
+    rather than listed as human authors. No independent human mathematical
+    review is claimed.
+
+fidelity:
+  divergences: >-
+    The proposition is the formal-conjectures statement, with no extra
+    hypotheses. Ω counts multiplicities, so p = 7 does not qualify, since
+    Ω(6) = 2. For a prime p the natural-number subtraction p − 1 is the
+    ordinary one. The proof produces only witnesses p ≡ 1 (mod 4); the
+    theorem makes no claim about residues.
+
+review:
+  status: unchecked
+  notes: >-
+    No human or separate agent review of this adaptation was performed.
+    The machine checks are listed under status.known_gaps; they are not a
+    review of the informal account or of the cited manuscripts.
+
+alignment:
+  namespace: Green64
+  statements:
+    - source: "100 Open Problems, Problem 64 (the p − 1 version)"
+      lean: Green64.green_64.variants.p_sub_one
+      module: Green64PSubOne.PSubOne
+      status: proved
+      note: "The proposition uses Nat.Prime and Mathlib's cardFactors without hypotheses."
