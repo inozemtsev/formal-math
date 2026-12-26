@@ -124,3 +124,44 @@ The qualification in [THIRD_PARTY.md](THIRD_PARTY.md) remains unresolved.
 A licence clarification request was sent to the repository maintainer by
 email on 12 November 2026; a reply and permission are pending. The root
 Apache-2.0 licence does not supply missing third-party permission.
+
+## The p − 1 entry
+
+The same selected project carries a second, separate submission for the
+`p - 1` variant. One Comparator configuration makes one entry
+([policy section 2](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#2-prepare-an-ordinary-submission)),
+and the metadata path may point anywhere in the repository if its basename is
+`formalization.yaml`
+([section 6.2](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#62-explicit-metadata-and-comparator-paths)).
+
+| Field | Value |
+| --- | --- |
+| Repository | `inozemtsev/formal-math` |
+| Selected project | `proofs/green64` |
+| Comparator configuration | `proofs/green64/comparator-p-sub-one.json` |
+| Metadata | `proofs/green64/Green64PSubOne/formalization.yaml` |
+| Challenge module | `ChallengePSubOne` |
+| Solution module | `SolutionPSubOne` |
+| Compared declaration | `Green64.green_64.variants.p_sub_one` |
+
+`ChallengePSubOne.lean` imports only Mathlib and states the formal-conjectures
+proposition with a deliberate `sorry`. `SolutionPSubOne.lean` imports the
+proof from `Green64PSubOne`, which imports the `Green64` library unchanged and
+adds copies, with suffix `Four` or `_four`, of the declarations that depend on
+the shift `u + 2`. None of these libraries is a default Lake target, so the
+build and checks of the Green 64 entry are unchanged.
+
+```sh
+LEAN_NUM_THREADS=2 lake build Green64PSubOne ChallengePSubOne SolutionPSubOne
+lake env lean scripts/PSubOneStatementTests.lean
+lake env lean scripts/PSubOneAxiomAudit.lean
+LEAN_NUM_THREADS=1 bash scripts/verify-comparator.sh comparator-p-sub-one.json
+```
+
+[palomar-preflight-p-sub-one.yml](../../.github/workflows/palomar-preflight-p-sub-one.yml)
+runs the full mechanical workflow for this configuration on manual dispatch
+and on pushes that change its files. Its pipeline revision is pinned to
+`e6254aed82dfc3bace3b4a7109c2c29a1cca56e8`, the PalomarSubmission main branch
+on 26 December 2026; the Green 64 workflow keeps its own pin. The third-party qualification
+above applies to this entry too: declarations from the `Chen` namespaces are
+in the dependency closure of `Green64.green_64.variants.p_sub_one`.
